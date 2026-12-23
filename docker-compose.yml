@@ -1,0 +1,56 @@
+# Reservasi Ruang Rapat & Studio - arsitektur multi-container
+#
+#   docker compose up -d --build --scale backend=2
+#   buka http://localhost:8080   (ganti port: APP_PORT=8088 docker compose up -d ...)
+#
+# Layer:
+#   nginx   -> Load Balancer (Round Robin) + penyaji Frontend UI, satu-satunya port publik
+#   backend -> REST API Python, TANPA port host (siap di-scale: --scale backend=N)
+#   room-reservation-data -> Named Volume untuk database SQLite (data tetap aman walau docker rm -f)
+name: reservasi-ruang
+
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    image: reservasi-nginx:latest
+    container_name: reservasi-nginx
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-net
+
+  backend:
+    build: ./backend
+    image: reservasi-backend:latest
+    # sengaja TANPA container_name & TANPA ports agar bisa di-scale
+    restart: unless-stopped
+    expose:
+      - "5000"
+    environment:
+      - PORT=5000
+      - DB_PATH=/data/reservations.db
+    volumes:
+      - room-reservation-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+      start_period: 5s
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    name: app-net
+    driver: bridge
+
+volumes:
+  room-reservation-data:
+    name: room-reservation-data
