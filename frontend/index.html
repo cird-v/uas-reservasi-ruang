@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservasi Ruang Rapat & Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Reservasi Ruang Rapat &amp; Studio</h1>
+        <p class="subtitle">Sistem Pemesanan Terpadu dengan Validasi Anti Double Booking</p>
+      </div>
+      <div class="status-pill" id="lb-status">
+        <span class="dot"></span>
+        <span>Dilayani oleh: <strong id="container-id">menunggu...</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-card">
+      <h2 id="form-title">Buat Reservasi Baru</h2>
+      <form id="reservation-form">
+        <input type="hidden" id="edit-id" />
+        <div class="form-group">
+          <label for="room_id">Pilih Ruangan / Studio</label>
+          <select id="room_id" required></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="booker_name">Nama Pemesan</label>
+            <input type="text" id="booker_name" placeholder="Contoh: Alifia Anjelita" required />
+          </div>
+          <div class="form-group">
+            <label for="booker_nim">NIM</label>
+            <input type="text" id="booker_nim" placeholder="Contoh: 1101210149" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="purpose">Keperluan</label>
+          <input type="text" id="purpose" placeholder="Contoh: Rapat / Podcast" required />
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="date">Tanggal</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="form-group">
+            <label for="start_time">Mulai</label>
+            <input type="time" id="start_time" required />
+          </div>
+          <div class="form-group">
+            <label for="end_time">Selesai</label>
+            <input type="time" id="end_time" required />
+          </div>
+        </div>
+        <div id="alert-box" class="alert hidden"></div>
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Simpan Reservasi</button>
+          <button type="button" class="btn btn-secondary hidden" id="cancel-edit-btn">Batal Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card list-card">
+      <div class="card-header">
+        <h2>Daftar Reservasi</h2>
+        <button class="btn btn-outline btn-sm" id="refresh-btn" type="button">↻ Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Ruangan</th>
+              <th>Pemesan</th>
+              <th>Tanggal &amp; Jam</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="reservations-body">
+            <tr><td colspan="6" class="empty-cell">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card rooms-card">
+      <h2>Daftar Ruang Rapat &amp; Studio</h2>
+      <div class="rooms-grid" id="rooms-grid"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
