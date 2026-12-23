@@ -7,12 +7,29 @@ horizontal, Named Volume, Grafana k6, dan CI/CD Jenkins.
 
 ## Anggota & Pembagian Peran
 
-| Nama | NIM | Peran | Berkas utama |
-|---|---|---|---|
-| Hatta Dwi Putranto | 101012330137 | Docker / Nginx / k6 (Ketua) | `docker-compose.yml`, `nginx/`, `tests/stress_test.js`, `scripts/` |
-| Fakhri Muhammad Al Hisyam | _isi NIM_ | Backend REST API (Python) | `backend/` |
-| Alifia Anjelita | _isi NIM_ | Frontend UI | `frontend/` |
-| Edric Wijaya | _isi NIM_ | Jenkins CI/CD | `Jenkinsfile` |
+| Nama | NIM | GitHub | Peran | Berkas utama |
+|---|---|---|---|---|
+| Hatta Dwi Putranto | 101012330137 | [@flakesss](https://github.com/flakesss) | Docker / Nginx / k6 (Ketua) | `docker-compose.yml`, `nginx/`, `tests/`, `scripts/` |
+| Fakhri Muhammad Al Hisyam | _isi NIM_ | [@zepunnn](https://github.com/zepunnn) | Backend REST API (Python) | [`backend/`](backend/) |
+| Alifia Anjelita | _isi NIM_ | [@alifiaanjelita49-jpg](https://github.com/alifiaanjelita49-jpg) | Frontend UI | [`frontend/`](frontend/) |
+| Edric Wijaya | _isi NIM_ | [@cird-v](https://github.com/cird-v) | Jenkins CI/CD | `Jenkinsfile`, [`jenkins/`](jenkins/) |
+
+Alur kerja git kelompok: lihat [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Struktur Repositori
+
+```
+uas-reservasi-ruang/
+├── backend/              # Fakhri  - Flask REST API, Dockerfile, unit test
+├── frontend/             # Alifia  - index.html, style.css, app.js (Vanilla JS fetch)
+├── jenkins/              # Edric   - catatan & screenshot CI/CD
+├── Jenkinsfile           # Edric   - pipeline 4 stage
+├── nginx/                # Hatta   - nginx.conf (Load Balancer) + Dockerfile
+├── tests/stress_test.js  # Hatta   - skrip Grafana k6
+├── scripts/              # Hatta   - benchmark, cek load balancing, uji data immunity
+├── results/              #         - hasil k6 (JSON + tabel)
+└── docker-compose.yml    # Hatta   - arsitektur multi-container
+```
 
 ## Arsitektur
 
